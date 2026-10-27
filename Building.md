@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | **Windows x64** | Visual Studio 2026 and CMake 4.2 or newer, or Visual Studio 2022 and CMake 3.22 or newer |
-| **Linux x64** | GCC 13 or Clang 17 or newer, Ninja, CMake 3.22 or newer, and SDL3's X11 and Wayland development packages ([the Ubuntu list](https://github.com/LogicalError/IntersticeUI/blob/main/.github/linux-packages.txt)) |
+| **Linux x64** | GCC 13 or Clang 17 or newer, Ninja, CMake 3.22 or newer, and SDL3's X11 and Wayland development packages ([the Ubuntu list](https://github.com/LogicalError/TachyonUI/blob/main/.github/linux-packages.txt)) |
 | **macOS** | Apple Clang with MoltenVK from Homebrew. CI builds it and runs the headless tests, but it has never run on a Mac |
 | **All** | The [Vulkan SDK](https://vulkan.lunarg.com/) (headers, loader and `glslangValidator`; the GPU tests also use its validation layers). On Linux the distribution's Vulkan and glslang packages also do |
 | | Git with [Git LFS](https://git-lfs.com/): the fonts are in LFS, and without it the clone has pointer files and the fonts fail to load |
@@ -15,8 +15,8 @@ indexing, buffer device address, 8- and 16-bit storage, among others.
 ## Clone and build
 
 ```text
-git clone --recursive https://github.com/LogicalError/IntersticeUI.git
-cd IntersticeUI
+git clone --recursive https://github.com/LogicalError/TachyonUI.git
+cd TachyonUI
 ```
 
 Windows:
@@ -40,40 +40,41 @@ so configuring needs no network.
 The first configure builds the third-party libraries once into `build/third_party/install`;
 later builds reuse them. Executables land in `bin/<config>`.
 
-With Visual Studio, `build/IntersticeUI.sln` opens with `demo` as the startup project.
+With Visual Studio, the solution in `build/` (`TachyonUI.sln` or `TachyonUI.slnx`) opens with
+`showcase` as the startup project.
 
 ## CMake options
 
 | Option | Default | |
 | --- | --- | --- |
-| `INTERSTICE_BUILD_DEMO` | on when top-level | The demo application |
-| `INTERSTICE_BUILD_EXAMPLES` | on when top-level | The programs in `examples/` |
-| `INTERSTICE_BUILD_TESTS` | on when top-level | The unit and GPU tests |
-| `INTERSTICE_INSTALL` | on when top-level | The install rules and the CMake package |
-| `INTERSTICE_INSTALL_THIRD_PARTY` | on | Bundle the third-party libraries into the install |
-| `INTERSTICE_SDL` | on | The SDL window backend; off builds without SDL, and the host passes a window backend |
-| `INTERSTICE_FALLBACK_FONTS` | off | Ship the Noto fallback fonts (other scripts, emoji, symbols; about 87 MB) with the resources and the package |
-| `INTERSTICE_SYSTEM_SDL`, `_HARFBUZZ`, `_VMA` | off | Use the host's copy of that library |
-| `INTERSTICE_PRECOMPILED_HEADERS` | on | Precompile the headers most sources include |
-| `INTERSTICE_LTCG` | off | MSVC whole-program optimization in Release |
+| `TACHYON_BUILD_SHOWCASE` | on when top-level | The showcase application (`examples/showcase`) |
+| `TACHYON_BUILD_EXAMPLES` | on when top-level | The small examples in `examples/` |
+| `TACHYON_BUILD_TESTS` | on when top-level | The unit and GPU tests |
+| `TACHYON_INSTALL` | on when top-level | The install rules and the CMake package |
+| `TACHYON_INSTALL_THIRD_PARTY` | on | Bundle the third-party libraries into the install |
+| `TACHYON_SDL` | on | The SDL window backend; off builds without SDL, and the host passes a window backend |
+| `TACHYON_FALLBACK_FONTS` | off | Ship the Noto fallback fonts (other scripts, emoji, symbols; about 87 MB) with the resources and the package |
+| `TACHYON_SYSTEM_SDL`, `_HARFBUZZ`, `_VMA` | off | Use the host's copy of that library |
+| `TACHYON_PRECOMPILED_HEADERS` | on | Precompile the headers most sources include |
+| `TACHYON_LTCG` | off | MSVC whole-program optimization in Release |
 
 As a subproject (`add_subdirectory`) only the libraries are built by default. Using the library
 from your own project, as a subproject or an installed package, is in the
-[integration guide](https://github.com/LogicalError/IntersticeUI/blob/main/docs/integration.md#adding-the-library-to-a-build).
+[integration guide](https://github.com/LogicalError/TachyonUI/blob/main/docs/integration/build.md).
 
 ## The API reference
 
-With Doxygen installed, the `interstice_docs` target builds the reference into
+With Doxygen installed, the `tachyon_docs` target builds the reference into
 `build/docs/html`:
 
 ```text
-cmake --build build --target interstice_docs
+cmake --build build --target tachyon_docs
 ```
 
-The [published reference](https://logicalerror.github.io/IntersticeUI/) is rebuilt with each change on `main`.
+The [published reference](https://logicalerror.github.io/TachyonUI/) is rebuilt with each change on `main`.
 
 ## Bundled libraries
 
 SDL3, skribidi, googletest, VMA, vk-bootstrap, HarfBuzz, SheenBidi, libunibreak and budouxc are
 Git submodules in `third_party`, pinned on purpose; nanosvg is included in the repository. Their
-licenses are in [THIRD_PARTY_NOTICES.txt](https://github.com/LogicalError/IntersticeUI/blob/main/THIRD_PARTY_NOTICES.txt).
+licenses are in [THIRD_PARTY_NOTICES.txt](https://github.com/LogicalError/TachyonUI/blob/main/THIRD_PARTY_NOTICES.txt).
